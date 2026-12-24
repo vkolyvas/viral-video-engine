@@ -19,9 +19,16 @@ TARGET_SAR = "setsar=1"
 TARGET_PIX_FMT = "yuv420p"
 
 
-def run(cmd: list[str], quiet: bool = True) -> subprocess.CompletedProcess:
-    """Run a command, raising with the real stderr on failure."""
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+def run(cmd: list[str], quiet: bool = True, timeout: int = 900) -> subprocess.CompletedProcess:
+    """Run a command, raising with the real stderr on failure.
+
+    The timeout is not decoration: an unbounded ffmpeg (an infinite lavfi input,
+    say) spins a core flat forever with nothing to show for it.
+    """
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"command timed out after {timeout}s: {shlex.join(cmd[:6])}...")
     if proc.returncode != 0:
         sys.stderr.write(proc.stderr[-4000:])
         raise SystemExit(f"command failed ({proc.returncode}): {shlex.join(cmd[:6])}...")

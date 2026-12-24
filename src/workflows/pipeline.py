@@ -43,9 +43,12 @@ class StageError(RuntimeError):
     """A stage could not complete. The message is what the agent needs to fix it."""
 
 
-def _run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
+def _run(cmd: list[str], cwd: Path | None = None, timeout: int = 1800) -> subprocess.CompletedProcess:
     print("  $ " + " ".join(cmd), file=sys.stderr)
-    proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    try:
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise StageError(f"command timed out after {timeout}s: {' '.join(cmd)}")
     if proc.returncode != 0:
         raise StageError(
             f"command failed: {' '.join(cmd)}\n{proc.stdout[-2000:]}\n{proc.stderr[-2000:]}"

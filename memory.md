@@ -40,7 +40,9 @@ Session-specific state belongs in `projects/<slug>/`.
 - libass scales `MarginV` roughly 10x at 1080x1920. `MarginV=120` pushes burned-in
   captions off the frame entirely; 60 lands them in the 9:16 safe area.
 - `anullsrc` as a concat input is infinite — ffmpeg never reaches EOF and the render
-  hangs. Bound it with `-t <duration>`.
+  hangs. Bound it with `-t <duration>`. `ffmpeg_ops.run` and the pipeline's `_run` now
+  time out (900 s / 1800 s) and SIGKILL the child, so a hang cannot spin a core
+  flat indefinitely again.
 - Piper reads text from stdin, and one utterance per line is the reliable way to make it
   pause between lines.
 - Whisper's `--initial_prompt` merges cues if it is long: a prompt of six sentences

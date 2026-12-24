@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from ffmpeg_ops import measure_lufs, probe, parse_fps, video_summary
+from ffmpeg_ops import measure_lufs, probe, parse_fps, run, video_summary
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -35,6 +35,13 @@ def test_probe_finds_the_video_stream(test_video):
 def test_probe_of_a_missing_file_exits(tmp_path):
     with pytest.raises(SystemExit):
         probe(tmp_path / "nope.mp4")
+
+
+def test_a_hanging_command_is_killed_instead_of_spinning():
+    """An unbounded ffmpeg burns a core forever; the timeout has to stop it."""
+    with pytest.raises(SystemExit) as exc:
+        run(["sleep", "30"], timeout=1)
+    assert "timed out" in str(exc.value)
 
 
 def test_parse_fps():

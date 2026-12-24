@@ -66,13 +66,15 @@ the result to `audio.target_lufs` with a two-pass EBU R128 loudnorm.
 
 ### captions
 Requires `audio.voiceover`. Runs Whisper with `--word-timestamps` and writes
-`captions.srt`, `captions.vtt` and `captions.json`.
+`captions.srt`, `captions.vtt` and `captions.json`. `captions.initial_prompt`
+biases the decoder — keep it to a short phrase, because a long prompt merges
+the cues into one.
 
 ### render
 1. `npx remotion render` → `output/<slug>/render.mov` (ProRes 4444 when a
    background is set, so the text layer carries alpha).
 2. If `render.background` is set, FFmpeg overlays the text layer on the
-   background → `output/<slug>/composite.mp4`.
+   background and muxes the audio bed → `output/<slug>/composite.mp4`.
 3. FFmpeg muxes the audio bed and burns the captions → `output/<slug>/final.mp4`.
 
 ### qa

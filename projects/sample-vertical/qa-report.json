@@ -3,7 +3,7 @@
   "profile": "vertical-9x16",
   "measured": {
     "duration": 15.0,
-    "size_bytes": 863247,
+    "size_bytes": 878381,
     "width": 1080,
     "height": 1920,
     "fps": 30.0,
@@ -12,14 +12,14 @@
     "audio_codec": "aac",
     "sample_rate": 48000,
     "channels": 2,
-    "lufs": -14.0,
-    "true_peak_db": -1.5
+    "lufs": -14.1,
+    "true_peak_db": -3.0
   },
   "checks": [
     {
       "name": "file_non_empty",
       "expected": "> 0 bytes",
-      "actual": "863247 bytes",
+      "actual": "878381 bytes",
       "pass": true
     },
     {
@@ -79,7 +79,7 @@
     {
       "name": "loudness",
       "expected": "-14.0 LUFS +/-2",
-      "actual": "-14.0 LUFS",
+      "actual": "-14.1 LUFS",
       "pass": true
     },
     {
@@ -109,7 +109,7 @@
     {
       "name": "captions_burned_in",
       "expected": "white pixels appear with each cue",
-      "actual": "6/6 cues, 29056 white px peak, 0 in gaps",
+      "actual": "6/6 cues, 29053 white px peak, 0 in gaps",
       "pass": true
     }
   ],

@@ -1,6 +1,6 @@
 This video has no editor.
 Every frame was composed in code.
-11 stages, from research to export.
+11 stages from research to export.
 One command runs the lot.
 Built by code.
 Your turn.

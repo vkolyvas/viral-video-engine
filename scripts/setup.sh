@@ -42,7 +42,7 @@ say "Installing whisper, yt-dlp, piper and pytest"
 
 say "Downloading the Piper voice for the sample voiceover"
 mkdir -p assets/voices
-.venv/bin/python -m piper.download_voices --download-dir assets/voices en_US-lessac-medium \
+.venv/bin/python -m piper.download_voices --download-dir assets/voices en_US-ryan-high \
   || warn "could not download the voice — the sample voiceover will not build"
 
 # --- node ------------------------------------------------------------------

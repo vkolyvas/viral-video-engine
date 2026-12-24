@@ -167,7 +167,8 @@ def stage_captions(p: Project, opts: dict) -> None:
         "--out-dir", str(p.dir),
         "--model", p.captions.get("model", "base"),
         "--word-timestamps",
-    ] + (["--language", p.captions["language"]] if p.captions.get("language") else []))
+    ] + (["--language", p.captions["language"]] if p.captions.get("language") else [])
+      + (["--initial-prompt", p.captions["initial_prompt"]] if p.captions.get("initial_prompt") else []))
 
 
 def stage_render(p: Project, opts: dict) -> None:
@@ -196,24 +197,28 @@ def stage_render(p: Project, opts: dict) -> None:
     _run(cmd, cwd=p.root)
 
     base = raw
+    mix = p.path("audio", "mix.wav")
+    if not mix.exists():
+        raise StageError(f"audio mix not found: {mix}")
+
     if background:
         bg = p.root / background
         if not bg.exists():
             raise StageError(f"background not found: {bg}\nRender it first.")
         base = out_dir / "composite.mp4"
+        # The composite carries the audio so it is watchable on its own; the
+        # master re-muxes the same mix over it.
         _run([
-            "ffmpeg", "-y", "-i", str(bg), "-i", str(raw),
+            "ffmpeg", "-y", "-i", str(bg), "-i", str(raw), "-i", str(mix),
             "-filter_complex", "[0:v][1:v]overlay=0:0:format=auto[v]",
-            "-map", "[v]",
+            "-map", "[v]", "-map", "2:a",
             "-c:v", "libx264", "-crf", "18", "-preset", "medium",
             "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1",
-            str(base),
+            "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
+            "-shortest", str(base),
         ], cwd=p.root)
 
     final = out_dir / "final.mp4"
-    mix = p.path("audio", "mix.wav")
-    if not mix.exists():
-        raise StageError(f"audio mix not found: {mix}")
 
     cmd = ["ffmpeg", "-y", "-i", str(base), "-i", str(mix)]
     srt = p.path("captions.srt")

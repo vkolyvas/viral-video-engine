@@ -23,7 +23,8 @@
     "enabled": true,
     "burn_in": true,
     "model": "small",
-    "language": "en"
+    "language": "en",
+    "initial_prompt": "Your turn."
   },
   "render": {
     "entry": "src/remotion/index.ts",

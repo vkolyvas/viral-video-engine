@@ -22,9 +22,9 @@ Session-specific state belongs in `projects/<slug>/`.
 - **FFprobe is the source of truth for QA.** Never assert a render's properties from
   the render command's exit code alone.
 - **Short-form default is 1080x1920 @ 30fps, H.264 + AAC.** Matches TikTok/Reels/Shorts.
-- **Piper is the TTS, espeak-ng is the fallback.** Piper (`en_US-lessac-medium`, 63 MB in
+- **Piper is the TTS, espeak-ng is the fallback.** Piper (`en_US-ryan-high`, 120 MB in
   `assets/voices/`) sounds human; espeak-ng is robotic. Piper's `--length-scale` is the
-  speed knob — 1.5 is the sample's setting and lands the lines on the storyboard beats.
+  speed knob — 1.8 is the sample's setting and lands the lines on the storyboard beats.
 
 ## Gotchas
 
@@ -43,6 +43,9 @@ Session-specific state belongs in `projects/<slug>/`.
   hangs. Bound it with `-t <duration>`.
 - Piper reads text from stdin, and one utterance per line is the reliable way to make it
   pause between lines.
+- Whisper's `--initial_prompt` merges cues if it is long: a prompt of six sentences
+  turned six cues into four. A short phrase ("Your turn.") fixed one misheard line
+  without touching the others.
 
 ## Open items
 

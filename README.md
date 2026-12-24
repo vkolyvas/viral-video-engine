@@ -52,7 +52,7 @@ cd viral-video-engine
 | Node.js | 22.19+ | 22.23.4 tested |
 | Python | 3.10+ | 3.12.3 tested |
 | espeak-ng | 1.51 | fallback TTS if Piper cannot be installed |
-| Disk | ~3.5 GB | torch CPU wheel is ~200 MB, the Piper voice is 63 MB |
+| Disk | ~3.6 GB | torch CPU wheel is ~200 MB, the Piper voice is 120 MB |
 
 Full instructions, including macOS and Windows: [docs/SETUP.md](docs/SETUP.md).
 
@@ -68,7 +68,7 @@ source .venv/bin/activate
 # 1. Generate the voiceover and the music bed
 python3 scripts/tts.py   --file projects/sample-vertical/script.md \
                           --out  projects/sample-vertical/audio/voiceover.wav \
-                          --engine piper --length-scale 1.5
+                          --engine piper --voice en_US-ryan-high --length-scale 1.8
 python3 scripts/music.py --out projects/sample-vertical/audio/music.wav --duration 16
 
 # 2. Render the HyperFrames background (1080x1920, 15s)
@@ -85,30 +85,37 @@ The result lands in `output/sample-vertical/final.mp4`, with the measurements in
 
 The voiceover is spoken by [Piper](https://github.com/OHF-Voice/piper1-gpl) — a
 neural TTS that runs locally on CPU. `setup.sh` downloads the
-`en_US-lessac-medium` voice (63 MB) into `assets/voices/`; the model is not
-committed to Git.
+`en_US-ryan-high` voice (120 MB) into `assets/voices/`; the model is not
+committed to Git. `en_US-lessac-medium` is a good female alternative.
 
 `--length-scale` is Piper's speed knob: 1.0 is the model's natural pace, higher
-is slower. The sample uses 1.5, which lands the six lines in the same places the
+is slower. The sample uses 1.8, which lands the six lines in the same places the
 storyboard expects them. `--engine espeak` falls back to espeak-ng if you cannot
 run Piper.
+
+Whisper needs a nudge on the last line — it hears "Your turn." as "Yutur!" on
+this voice. `captions.initial_prompt` in `project.json` biases the decoder with
+a short phrase; keep it short, because a long prompt merges the cues into one.
 
 ### What each step produced
 
 | Step | Tool | Artifact |
 | --- | --- | --- |
-| Voiceover | Piper (`en_US-lessac-medium`) | `projects/sample-vertical/audio/voiceover.wav` |
+| Voiceover | Piper (`en_US-ryan-high`) | `projects/sample-vertical/audio/voiceover.wav` |
 | Music | FFmpeg synthesis | `projects/sample-vertical/audio/music.wav` |
 | Background | HyperFrames | `src/hyperframes/render/background.mp4` |
 | Text layer | Remotion (ProRes 4444, alpha) | `output/sample-vertical/render.mov` |
-| Composite | FFmpeg overlay | `output/sample-vertical/composite.mp4` |
+| Composite | FFmpeg overlay + audio | `output/sample-vertical/composite.mp4` |
 | Captions | Whisper `small` | `projects/sample-vertical/captions.srt` |
 | Master | FFmpeg mux + burn-in | `output/sample-vertical/final.mp4` |
+
+`composite.mp4` carries the audio too, so it is watchable on its own; `final.mp4`
+re-muxes the same mix over it and burns the captions in.
 
 ### Expected output
 
 ```
-1080x1920 · 30 fps · 15.0s · h264 / yuv420p · aac 48 kHz · -14.0 LUFS
+1080x1920 · 30 fps · 15.0s · h264 / yuv420p · aac 48 kHz · -14.1 LUFS
 ```
 
 Verified by `scripts/qa.py`, which reads the file with FFprobe and runs a full

@@ -37,8 +37,13 @@ fi
 say "Installing torch (CPU build) — this is the slow step"
 .venv/bin/pip install --quiet --index-url https://download.pytorch.org/whl/cpu torch==2.16.0+cpu
 
-say "Installing whisper, yt-dlp and pytest"
+say "Installing whisper, yt-dlp, piper and pytest"
 .venv/bin/pip install --quiet -r requirements.txt
+
+say "Downloading the Piper voice for the sample voiceover"
+mkdir -p assets/voices
+.venv/bin/python -m piper.download_voices --download-dir assets/voices en_US-lessac-medium \
+  || warn "could not download the voice — the sample voiceover will not build"
 
 # --- node ------------------------------------------------------------------
 say "Installing Node dependencies"
@@ -84,6 +89,7 @@ check "node"          node --version
 check "remotion"      npx remotion versions
 check "hyperframes"   npx hyperframes --version
 check "whisper"       .venv/bin/whisper --help
+check "piper"         .venv/bin/piper --help
 check "yt-dlp"        .venv/bin/yt-dlp --version
 check "pytest"        .venv/bin/python -m pytest --version
 

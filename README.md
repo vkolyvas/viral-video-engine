@@ -17,9 +17,10 @@ RESEARCH → CONCEPT → SCRIPT → STORYBOARD → ASSET ACQUISITION
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML/CSS/JS motion graphics | Designed motion pieces, deterministic browser rendering |
 | [FFmpeg](https://ffmpeg.org/) | Media processing | Cut, concat, mix, normalise, composite, encode |
 | [Whisper](https://github.com/openai/whisper) | Transcription and subtitles | Word-level timestamps, SRT/VTT export |
+| [Piper](https://github.com/OHF-Voice/piper1-gpl) | Local neural voiceover | Natural-sounding speech, still fully offline |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Authorised media acquisition | Reference material and metadata inspection |
 
-Not every video needs all five. `src/workflows/pipeline.py` picks a pipeline per job.
+Not every video needs all of them. `src/workflows/pipeline.py` picks a pipeline per job.
 
 ## What is in the box
 
@@ -50,8 +51,8 @@ cd viral-video-engine
 | FFmpeg + FFprobe | 6.1.1 | `sudo apt-get install ffmpeg` |
 | Node.js | 22.19+ | 22.23.4 tested |
 | Python | 3.10+ | 3.12.3 tested |
-| espeak-ng | 1.51 | local TTS for the sample voiceover |
-| Disk | ~3 GB | torch CPU wheel is ~200 MB |
+| espeak-ng | 1.51 | fallback TTS if Piper cannot be installed |
+| Disk | ~3.5 GB | torch CPU wheel is ~200 MB, the Piper voice is 63 MB |
 
 Full instructions, including macOS and Windows: [docs/SETUP.md](docs/SETUP.md).
 
@@ -66,7 +67,8 @@ source .venv/bin/activate
 
 # 1. Generate the voiceover and the music bed
 python3 scripts/tts.py   --file projects/sample-vertical/script.md \
-                          --out  projects/sample-vertical/audio/voiceover.wav --speed 140
+                          --out  projects/sample-vertical/audio/voiceover.wav \
+                          --engine piper --length-scale 1.5
 python3 scripts/music.py --out projects/sample-vertical/audio/music.wav --duration 16
 
 # 2. Render the HyperFrames background (1080x1920, 15s)
@@ -79,11 +81,23 @@ python3 scripts/run_pipeline.py sample-vertical --from captions --to export
 The result lands in `output/sample-vertical/final.mp4`, with the measurements in
 `output/sample-vertical/final.json` and `projects/sample-vertical/qa-report.json`.
 
+### The voice
+
+The voiceover is spoken by [Piper](https://github.com/OHF-Voice/piper1-gpl) — a
+neural TTS that runs locally on CPU. `setup.sh` downloads the
+`en_US-lessac-medium` voice (63 MB) into `assets/voices/`; the model is not
+committed to Git.
+
+`--length-scale` is Piper's speed knob: 1.0 is the model's natural pace, higher
+is slower. The sample uses 1.5, which lands the six lines in the same places the
+storyboard expects them. `--engine espeak` falls back to espeak-ng if you cannot
+run Piper.
+
 ### What each step produced
 
 | Step | Tool | Artifact |
 | --- | --- | --- |
-| Voiceover | espeak-ng | `projects/sample-vertical/audio/voiceover.wav` |
+| Voiceover | Piper (`en_US-lessac-medium`) | `projects/sample-vertical/audio/voiceover.wav` |
 | Music | FFmpeg synthesis | `projects/sample-vertical/audio/music.wav` |
 | Background | HyperFrames | `src/hyperframes/render/background.mp4` |
 | Text layer | Remotion (ProRes 4444, alpha) | `output/sample-vertical/render.mov` |
@@ -94,7 +108,7 @@ The result lands in `output/sample-vertical/final.mp4`, with the measurements in
 ### Expected output
 
 ```
-1080x1920 · 30 fps · 15.0s · h264 / yuv420p · aac 48 kHz · -14.4 LUFS
+1080x1920 · 30 fps · 15.0s · h264 / yuv420p · aac 48 kHz · -14.0 LUFS
 ```
 
 Verified by `scripts/qa.py`, which reads the file with FFprobe and runs a full

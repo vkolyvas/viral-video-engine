@@ -25,6 +25,8 @@ Every media file used in a render must be traceable to an entry in
   `assets/<type>/LICENSES.md`.
 - Fonts: only ship fonts whose licence permits embedding in video (SIL OFL, Apache 2.0,
   or the user's own). The fetch script records the licence and the source URL.
+- Voice models: Piper voices are fetched, not committed. Record the voice name and
+  its licence in `assets/voices/LICENSES.md` before shipping a render that uses it.
 
 ## 2. Acquisition limits
 

@@ -22,6 +22,9 @@ Session-specific state belongs in `projects/<slug>/`.
 - **FFprobe is the source of truth for QA.** Never assert a render's properties from
   the render command's exit code alone.
 - **Short-form default is 1080x1920 @ 30fps, H.264 + AAC.** Matches TikTok/Reels/Shorts.
+- **Piper is the TTS, espeak-ng is the fallback.** Piper (`en_US-lessac-medium`, 63 MB in
+  `assets/voices/`) sounds human; espeak-ng is robotic. Piper's `--length-scale` is the
+  speed knob — 1.5 is the sample's setting and lands the lines on the storyboard beats.
 
 ## Gotchas
 
@@ -34,6 +37,12 @@ Session-specific state belongs in `projects/<slug>/`.
 - Whisper writes its model cache to `~/.cache/whisper` — not inside the repo.
 - The HyperFrames Claude plugin requires a Claude Code restart to appear. Verify skills
   with `ls .claude/skills/` after restarting.
+- libass scales `MarginV` roughly 10x at 1080x1920. `MarginV=120` pushes burned-in
+  captions off the frame entirely; 60 lands them in the 9:16 safe area.
+- `anullsrc` as a concat input is infinite — ffmpeg never reaches EOF and the render
+  hangs. Bound it with `-t <duration>`.
+- Piper reads text from stdin, and one utterance per line is the reliable way to make it
+  pause between lines.
 
 ## Open items
 

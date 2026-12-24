@@ -26,8 +26,11 @@ node_modules/
 output/
 assets/footage/*
 assets/music/*
+assets/voices/*
+!assets/voices/LICENSES.md
 !assets/footage/.gitkeep
 !assets/music/.gitkeep
+*.onnx
 *.mp4
 *.mov
 *.mkv

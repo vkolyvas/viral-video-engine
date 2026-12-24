@@ -23,6 +23,7 @@ Everything verified on **2026-12-24** on Ubuntu 24.04.5 LTS (x86_64), CPU only.
 | --- | --- | --- |
 | torch | 2.16.0+cpu | CPU-only index; the default PyPI wheel is ~2.5 GB with CUDA |
 | openai-whisper | 20250625 | `--model small` used for the sample (461 MB, cached in `~/.cache/whisper`) |
+| piper-tts | 1.8.0 | local neural TTS; voice `en_US-lessac-medium` (63 MB) in `assets/voices/` |
 | yt-dlp | 2026.12.12 | latest stable at install time |
 | pytest | 9.2.0 | |
 | numpy | 2.5.5 | pulled in by whisper |

@@ -1,0 +1,25 @@
+{
+  "composition": "<CompositionId>",
+  "duration_in_frames": 540,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "hook",
+      "from": 0,
+      "duration_in_frames": 90,
+      "engine": "remotion",
+      "visual": "<what is on screen>",
+      "voiceover": "<the words spoken over this scene>",
+      "caption": "<burned-in caption text>"
+    },
+    {
+      "id": "proof",
+      "from": 90,
+      "duration_in_frames": 150,
+      "engine": "hyperframes",
+      "visual": "<what is on screen>",
+      "voiceover": "<the words spoken over this scene>",
+      "caption": "<burned-in caption text>"
+    }
+  ]
+}

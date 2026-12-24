@@ -1,0 +1,32 @@
+{
+  "slug": "<project-slug>",
+  "title": "<video title>",
+  "profile": "vertical-9x16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_in_frames": 540,
+  "video": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium"
+  },
+  "audio": {
+    "enabled": true,
+    "voiceover": null,
+    "music": null,
+    "music_gain_db": -16.0,
+    "target_lufs": -14.0,
+    "sample_rate": 48000
+  },
+  "captions": {
+    "enabled": true,
+    "burn_in": true,
+    "model": "base",
+    "language": "en"
+  },
+  "render": {
+    "entry": "src/remotion/index.ts",
+    "composition": "<CompositionId>"
+  }
+}

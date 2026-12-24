@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx remotion:*)",
+      "Bash(npx hyperframes:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(.venv/bin/python:*)",
+      "Bash(python3 scripts/*)",
+      "Bash(./scripts/setup.sh)"
+    ],
+    "deny": [
+      "Read(./output/**)",
+      "Read(./.venv/**)",
+      "Read(./node_modules/**)"
+    ]
+  }
+}

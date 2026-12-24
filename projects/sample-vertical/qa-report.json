@@ -1,0 +1,117 @@
+{
+  "file": "/home/onchaine3r/viral-video-engine/output/sample-vertical/final.mp4",
+  "profile": "vertical-9x16",
+  "measured": {
+    "duration": 15.0,
+    "size_bytes": 866775,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "lufs": -14.4,
+    "true_peak_db": -1.3
+  },
+  "checks": [
+    {
+      "name": "file_non_empty",
+      "expected": "> 0 bytes",
+      "actual": "866775 bytes",
+      "pass": true
+    },
+    {
+      "name": "has_video",
+      "expected": "1 video stream",
+      "actual": "True",
+      "pass": true
+    },
+    {
+      "name": "resolution",
+      "expected": "1080x1920",
+      "actual": "1080x1920",
+      "pass": true
+    },
+    {
+      "name": "frame_rate",
+      "expected": 30.0,
+      "actual": 30.0,
+      "pass": true
+    },
+    {
+      "name": "video_codec",
+      "expected": "h264",
+      "actual": "h264",
+      "pass": true
+    },
+    {
+      "name": "pixel_format",
+      "expected": "yuv420p",
+      "actual": "yuv420p",
+      "pass": true
+    },
+    {
+      "name": "duration",
+      "expected": "15.0s +/-0.5",
+      "actual": "15.000s",
+      "pass": true
+    },
+    {
+      "name": "has_audio",
+      "expected": "1 audio stream",
+      "actual": "True",
+      "pass": true
+    },
+    {
+      "name": "audio_codec",
+      "expected": "aac",
+      "actual": "aac",
+      "pass": true
+    },
+    {
+      "name": "sample_rate",
+      "expected": 48000,
+      "actual": 48000,
+      "pass": true
+    },
+    {
+      "name": "loudness",
+      "expected": "-14.0 LUFS +/-2",
+      "actual": "-14.4 LUFS",
+      "pass": true
+    },
+    {
+      "name": "full_decode",
+      "expected": "no decode errors",
+      "actual": "clean",
+      "pass": true
+    },
+    {
+      "name": "captions_present",
+      "expected": ">0 cues",
+      "actual": "6 cues",
+      "pass": true
+    },
+    {
+      "name": "captions_ordered",
+      "expected": "non-decreasing start",
+      "actual": "0 out of order",
+      "pass": true
+    },
+    {
+      "name": "captions_duration",
+      "expected": "all cues > 0s",
+      "actual": "0 zero-length",
+      "pass": true
+    },
+    {
+      "name": "captions_burned_in",
+      "expected": "white pixels appear with each cue",
+      "actual": "6/6 cues, 29033 white px peak, 0 in gaps",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

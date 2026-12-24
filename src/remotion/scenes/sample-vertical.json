@@ -1,0 +1,50 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "title",
+      "durationInFrames": 90,
+      "lines": ["THIS VIDEO", "HAS NO EDITOR."],
+      "accentIndex": 1,
+      "sub": "Every frame is code."
+    },
+    {
+      "id": "pipeline",
+      "type": "list",
+      "durationInFrames": 165,
+      "items": [
+        "RESEARCH",
+        "CONCEPT",
+        "SCRIPT",
+        "STORYBOARD",
+        "ASSETS",
+        "COMPOSITION",
+        "AUDIO",
+        "CAPTIONS",
+        "RENDER",
+        "QA",
+        "EXPORT"
+      ],
+      "sub": "Eleven stages, one command."
+    },
+    {
+      "id": "proof",
+      "type": "stats",
+      "durationInFrames": 105,
+      "items": [
+        {"value": "1080x1920", "label": "VERTICAL"},
+        {"value": "30 FPS", "label": "FRAME RATE"},
+        {"value": "H.264", "label": "VIDEO"},
+        {"value": "11", "label": "STAGES"}
+      ],
+      "sub": "Verified with FFprobe."
+    },
+    {
+      "id": "close",
+      "type": "close",
+      "durationInFrames": 90,
+      "title": "BUILT BY CODE.",
+      "sub": "vkolyvas / viral-video-engine"
+    }
+  ]
+}

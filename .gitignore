@@ -1,0 +1,59 @@
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Node ---
+node_modules/
+.remotion/
+.hyperframes/
+.remotion-cache/
+.cache/
+
+# --- Generated media (never commit binaries) ---
+output/
+assets/footage/*
+assets/music/*
+!assets/footage/.gitkeep
+!assets/music/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.flac
+*.aac
+*.m4a
+!assets/**/*.sample.*
+*.mp3.preview.*
+
+# --- Whisper model cache ---
+models/
+.cache/whisper/
+
+# --- Fonts (licence-heavy, fetched by script) ---
+assets/fonts/*.ttf
+assets/fonts/*.otf
+assets/fonts/*.woff
+assets/fonts/*.woff2
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

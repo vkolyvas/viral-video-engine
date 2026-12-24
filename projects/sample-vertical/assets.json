@@ -1,0 +1,36 @@
+{
+  "assets": [
+    {
+      "path": "projects/sample-vertical/audio/voiceover.wav",
+      "source": "generated:scripts/tts.py (espeak-ng 1.51, local, no network)",
+      "license": "GPL-3.0 (espeak-ng tool) - the spoken output carries no tool licence",
+      "attribution": "",
+      "retrieved": "2026-12-24",
+      "usage": "voiceover, embedded in the final video"
+    },
+    {
+      "path": "projects/sample-vertical/audio/music.wav",
+      "source": "generated:scripts/music.py (FFmpeg sine synthesis, local, no samples)",
+      "license": "CC0 - generated, no third-party material",
+      "attribution": "",
+      "retrieved": "2026-12-24",
+      "usage": "music bed, embedded in the final video"
+    },
+    {
+      "path": "src/hyperframes/render/background.mp4",
+      "source": "generated:src/hyperframes (HTML/CSS/GSAP rendered locally)",
+      "license": "CC0 - generated, no third-party material",
+      "attribution": "",
+      "retrieved": "2026-12-24",
+      "usage": "background layer, embedded in the final video"
+    },
+    {
+      "path": "src/remotion/scenes/sample-vertical.json",
+      "source": "authored:projects/sample-vertical/timeline.json",
+      "license": "CC0 - authored in this repository",
+      "attribution": "",
+      "retrieved": "2026-12-24",
+      "usage": "text layer, embedded in the final video"
+    }
+  ]
+}

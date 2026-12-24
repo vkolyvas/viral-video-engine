@@ -1,0 +1,9 @@
+# Python dependencies for the video production engine.
+#
+# torch is pinned to the CPU build: the default PyPI wheel pulls CUDA and is
+# ~2.5 GB. Install torch from the CPU index first (see scripts/setup.sh):
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.16.0+cpu
+torch==2.16.0+cpu
+openai-whisper==20250625
+yt-dlp==2026.12.12
+pytest==9.2.0

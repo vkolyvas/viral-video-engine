@@ -1,0 +1,35 @@
+{
+  "slug": "sample-vertical",
+  "title": "Built by Code",
+  "profile": "vertical-9x16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_in_frames": 450,
+  "video": {
+    "codec": "h264",
+    "crf": 18,
+    "preset": "medium"
+  },
+  "audio": {
+    "enabled": true,
+    "voiceover": "audio/voiceover.wav",
+    "music": "audio/music.wav",
+    "music_gain_db": -16.0,
+    "target_lufs": -14.0,
+    "sample_rate": 48000
+  },
+  "captions": {
+    "enabled": true,
+    "burn_in": true,
+    "model": "small",
+    "language": "en"
+  },
+  "render": {
+    "entry": "src/remotion/index.ts",
+    "composition": "SampleVertical",
+    "codec": "prores",
+    "prores_profile": "4444",
+    "background": "src/hyperframes/render/background.mp4"
+  }
+}

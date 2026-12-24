@@ -1,0 +1,43 @@
+{
+  "composition": "SampleVertical",
+  "duration_in_frames": 450,
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "hook",
+      "from": 0,
+      "duration_in_frames": 90,
+      "engine": "remotion",
+      "visual": "Two centred lines: THIS VIDEO / HAS NO EDITOR. The second line in accent cyan. Springs in and drifts up.",
+      "voiceover": "This video has no editor.",
+      "caption": "This video has no editor."
+    },
+    {
+      "id": "pipeline",
+      "from": 90,
+      "duration_in_frames": 165,
+      "engine": "remotion",
+      "visual": "The eleven pipeline stages scroll past one at a time, numbered 01-EXPORT. The active stage is cyan and underlined; neighbours fade to 45%.",
+      "voiceover": "Every frame was composed in code. Eleven stages, from research to export.",
+      "caption": "Eleven stages, from research to export."
+    },
+    {
+      "id": "proof",
+      "from": 255,
+      "duration_in_frames": 105,
+      "engine": "remotion",
+      "visual": "A 2x2 grid of stat tiles: 1080x1920 VERTICAL, 30 FPS FRAME RATE, H.264 VIDEO, 11 STAGES. Each tile springs in on a stagger.",
+      "voiceover": "One command runs the lot.",
+      "caption": "One command runs the lot."
+    },
+    {
+      "id": "close",
+      "from": 360,
+      "duration_in_frames": 90,
+      "engine": "remotion",
+      "visual": "BUILT BY CODE. with the repository path beneath it and a cyan rule drawing across under the text.",
+      "voiceover": "Built by code. Your turn.",
+      "caption": "Built by code. Your turn."
+    }
+  ]
+}

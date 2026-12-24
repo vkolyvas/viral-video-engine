@@ -46,6 +46,10 @@ Session-specific state belongs in `projects/<slug>/`.
 - Whisper's `--initial_prompt` merges cues if it is long: a prompt of six sentences
   turned six cues into four. A short phrase ("Your turn.") fixed one misheard line
   without touching the others.
+- Piper samples its generation noise, so the same text renders differently every run
+  (13.47s to 14.11s for the sample script). `--noise-scale 0 --noise-w-scale 0` makes
+  it byte-identical; `scripts/tts.py` defaults to that so the committed transcript
+  matches the audio.
 
 ## Open items
 

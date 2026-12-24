@@ -66,6 +66,10 @@ def main() -> int:
     ap.add_argument("--pitch", type=int, default=50, help="espeak pitch, 0-99")
     ap.add_argument("--length-scale", type=float, default=1.0,
                     help="piper phoneme length; >1 is slower")
+    ap.add_argument("--noise-scale", type=float, default=0.0,
+                    help="piper generation noise; 0 gives byte-identical output")
+    ap.add_argument("--noise-w-scale", type=float, default=0.0,
+                    help="piper phoneme-width noise; 0 gives byte-identical output")
     ap.add_argument("--gap", type=float, default=0.35, help="silence between utterances, seconds")
     args = ap.parse_args()
 
@@ -93,6 +97,8 @@ def main() -> int:
             )
         cmd = [exe, "-m", str(model), "-f", str(out),
                "--length-scale", str(args.length_scale),
+               "--noise-scale", str(args.noise_scale),
+               "--noise-w-scale", str(args.noise_w_scale),
                "--sentence-silence", str(args.gap)]
         print(" ".join(cmd), file=sys.stderr)
         proc = subprocess.run(cmd, input="\n".join(lines) + "\n",

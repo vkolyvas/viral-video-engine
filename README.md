@@ -93,6 +93,12 @@ is slower. The sample uses 1.8, which lands the six lines in the same places the
 storyboard expects them. `--engine espeak` falls back to espeak-ng if you cannot
 run Piper.
 
+Piper samples its generation noise, so the same input renders differently on
+every run unless the noise is off. `scripts/tts.py` therefore defaults
+`--noise-scale` and `--noise-w-scale` to 0, which makes the voiceover
+byte-identical between runs — the committed transcript only holds if the audio
+does. Raise them for a more varied read at the cost of reproducibility.
+
 Whisper needs a nudge on the last line — it hears "Your turn." as "Yutur!" on
 this voice. `captions.initial_prompt` in `project.json` biases the decoder with
 a short phrase; keep it short, because a long prompt merges the cues into one.
@@ -115,7 +121,7 @@ re-muxes the same mix over it and burns the captions in.
 ### Expected output
 
 ```
-1080x1920 · 30 fps · 15.0s · h264 / yuv420p · aac 48 kHz · -14.1 LUFS
+1080x1920 · 30 fps · 15.0s · h264 / yuv420p · aac 48 kHz · -13.9 LUFS
 ```
 
 Verified by `scripts/qa.py`, which reads the file with FFprobe and runs a full

@@ -3,7 +3,7 @@
   "profile": "vertical-9x16",
   "measured": {
     "duration": 15.0,
-    "size_bytes": 878381,
+    "size_bytes": 874158,
     "width": 1080,
     "height": 1920,
     "fps": 30.0,
@@ -12,14 +12,14 @@
     "audio_codec": "aac",
     "sample_rate": 48000,
     "channels": 2,
-    "lufs": -14.1,
-    "true_peak_db": -3.0
+    "lufs": -13.9,
+    "true_peak_db": -2.7
   },
   "checks": [
     {
       "name": "file_non_empty",
       "expected": "> 0 bytes",
-      "actual": "878381 bytes",
+      "actual": "874158 bytes",
       "pass": true
     },
     {
@@ -79,7 +79,7 @@
     {
       "name": "loudness",
       "expected": "-14.0 LUFS +/-2",
-      "actual": "-14.1 LUFS",
+      "actual": "-13.9 LUFS",
       "pass": true
     },
     {
